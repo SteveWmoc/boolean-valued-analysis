@@ -2,7 +2,7 @@
 
 This checklist is for preparing and publishing the **v0.2.0** release. Do
 not create the tag or GitHub release until the release-preparation PR has
-passed both workflows and been merged.
+passed pinned CI and been merged.
 
 ## Pre-merge: reproducibility and housekeeping
 
@@ -22,10 +22,8 @@ passed both workflows and been merged.
       representative selector or new global `Small` policy.
 - [ ] Pinned **CI** is green, including `lake build`, `lake lint`, axiom
       audit, milestone acceptance probes and documentation probes.
-- [ ] Independent **architecture audit** is green on the **same PR head**;
-      record the Tau Ceti commit and Lean/Mathlib revisions shown in that run.
-- [ ] Review release-preparation diff and merge the PR only after both checks
-      pass.
+- [ ] Review release-preparation diff and merge the PR only after pinned CI
+      passes on that exact PR head.
 
 If building locally in a Codespace or a full development environment,
 run the same release metadata preflight as CI:
@@ -42,9 +40,7 @@ lake env lean Audit/M025Acceptance.lean
 
 Check that `lake update` does not unexpectedly change
 `lake-manifest.json`. If it does, reconcile the manifest in the PR and
-rerun CI; never silently commit a different Mathlib revision. The independent
-architecture audit intentionally overrides this repository's pins with Tau
-Ceti's environment; that is a compatibility test, not the release lockfile.
+rerun CI; never silently commit a different Mathlib revision. The committed pins are authoritative; moving upstream compatibility is not a release gate.
 
 ## After merge: publish from the tested commit
 

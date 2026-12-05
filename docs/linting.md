@@ -6,7 +6,7 @@ The project uses Lake's standard Batteries lint driver:
 lake lint
 ```
 
-Pinned CI runs the lint driver explicitly through `leanprover/lean-action`, and the live Tau Ceti architecture audit runs the same `lake lint` command after building the public library.
+Pinned CI runs the lint driver explicitly through `leanprover/lean-action`. The moving Tau Ceti compatibility workflow is retired; the pinned environment is the supported QA and release environment.
 
 The policy is deliberately conservative: environment linters are enabled repository-wide, while Mathlib's broader syntax/style linter set is not imposed wholesale. Findings should be treated as API-review signals rather than obeyed mechanically. Genuine issues should be fixed; intentional exceptions should use narrowly scoped `nolint` annotations with an explanatory comment when practical.
 
@@ -18,7 +18,7 @@ Repository-level QA supplements declaration linting:
 - Lean documentation/signature probes under `docs/` are compiled automatically as well, preventing research notes from silently drifting behind the implemented API;
 - pinned CI checks that the Lean and Mathlib stable release tags agree, that the committed Mathlib manifest input matches `lakefile.toml`, and that `lakefile.toml` and `CITATION.cff` carry the same project version;
 - pinned CI runs `leanprover/lean-action`'s dependency-axiom audit with the explicit repository-wide allow-list `propext`, `Classical.choice`, and `Quot.sound`; an additional unexpected axiom dependency fails the build;
-- both the pinned environment and the live Tau Ceti compatibility environment run the same milestone acceptance and documentation probes.
+- pinned CI runs all milestone acceptance and documentation probes; their architectural requirements are unchanged.
 
 The automatic discovery rules are intentional architectural safeguards. A new milestone should add its `Audit/MNNNAcceptance.lean` file; it should not require copying another CI step. A `.lean` file under `docs/` is therefore executable documentation and must remain placeholder-free and compiling.
 
