@@ -1,6 +1,6 @@
 # In-house Tau Ceti investigation
 
-> **Status:** internal working material. Nothing in this directory has been submitted to,
+> **Status:** archived internal investigation; no active Tau Ceti integration effort. Nothing in this directory has been submitted to,
 > claimed in, or proposed to the Tau Ceti project.
 
 ## Purpose
@@ -42,12 +42,10 @@ Tau Ceti Roadmap and Tau Ceti track Mathlib `master`, while Tau Ceti's committed
 repository pins the matching stable Lean/Mathlib `v4.34.1` release pair for its
 v0.2.0 development and release environment.
 
-The repository's architecture audit does not hard-code a second Tau Ceti pin. At the start of
-each run it snapshots `TauCetiProject/TauCeti` `main`, copies the Lean toolchain from that
-snapshot, reads the exact Mathlib commit from the same snapshot's manifest, logs those
-revisions, and builds this project against them. Historical result documents in this directory
-retain the exact revisions used when those experiments were performed; those values are not
-claims about Tau Ceti's present environment.
+The former architecture workflow dynamically selected Tau Ceti's Lean and Mathlib revisions.
+It has been retired. The project now validates against its committed stable environment only;
+all architectural acceptance and documentation probes remain in pinned CI. Historical result
+documents retain their original evidence, not claims about present upstream compatibility.
 
 ### Authorship and provenance
 
@@ -104,12 +102,12 @@ made until it is.
   target shapes tested against the current prototype. It is evidence for discussion, not a
   commitment to the current representation.
 - Historical compatibility and architecture reports in this directory record the environment
-  and conclusions at the time each experiment was run; the live workflow is the source of
-  current version-compatibility evidence.
+  and conclusions at the time each experiment was run; there is no active upstream
+  compatibility workflow.
 
 ## Exit criteria before considering an external proposal
 
-We should not approach Tau Ceti until all of the following hold:
+These historical criteria would apply only if the project explicitly elects to reopen an external integration effort. They are not requirements for this repository's development or releases:
 
 1. The existing-work and intentions audit is current and documented.
 2. The first milestones compile against Tau Ceti's current Lean/Mathlib environment in a clean

@@ -2,7 +2,7 @@
 
 > **Historical architecture result.** The revisions below are the Tau Ceti environment used
 > when this probe was established. They are retained for reproducibility, not as current pins.
-> The live architecture workflow now discovers Tau Ceti's environment at run time.
+> The former moving-environment workflow is retired; pinned CI retains the architectural probes.
 
 ## Result
 

@@ -2,8 +2,7 @@
 
 > **Historical snapshot.** The Lean and Mathlib revisions below record the environment used by
 > Tau Ceti when this audit was performed. They are not repository pins and should not be read as
-> Tau Ceti's current environment. Live compatibility is checked by
-> `.github/workflows/architecture-audit.yml`, which snapshots `TauCetiProject/TauCeti` at run time.
+> Tau Ceti's current environment. The former moving compatibility workflow has been retired; pinned CI retains the architectural probes.
 
 ## Status
 
@@ -20,8 +19,8 @@ This is an internal compatibility result. It does not imply that the current arc
 - Draft PR: `#15`
 
 The dependency files committed on `main` were not changed by this audit. The original dedicated
-manual workflow has since been retired in favor of the stronger architecture audit, which
-selects Tau Ceti's environment dynamically and also runs the architectural probes.
+manual workflow was later replaced by a moving-environment architecture audit, which has
+also been retired. The architectural probes remain in pinned CI.
 
 ## Baseline result
 
@@ -74,5 +73,5 @@ Later internal audits resolved several of the open architectural questions recor
 independent name-index and coefficient universes were adopted, Mathlib-native structural formula
 semantics and generic Boolean-valued structures were implemented, the representative mixing
 probe succeeded, and M001 was completed. `DESIGN.md`, `ROADMAP.md`, and the other files in this
-directory record those later decisions. The live compatibility workflow remains an internal
-check and still does not imply Tau Ceti readiness or upstream coordination.
+directory record those later decisions. The former compatibility workflow was an internal check, not evidence of Tau Ceti readiness
+or upstream coordination.

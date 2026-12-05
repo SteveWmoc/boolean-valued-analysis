@@ -157,7 +157,7 @@ BVSet.TopEq x y  :↔  BVSet.bvEq x y = ⊤.
 
 Canonical ground-model names pass through the quotient by `BVSet.checkSeparated`, preserving and reflecting the existing extensional equality and membership results. Raw `BVSet` remains the recursive implementation layer; the quotient exposes no chosen representatives.
 
-The implementation keeps the name and Boolean-algebra universes independent, adds no `[Small.{u} 𝔹]` assumption, and introduces no Zorn, `Shrink`, or representative-choice machinery. `Audit/M005Acceptance.lean` is compiled by both pinned CI and the live Tau Ceti architecture audit.
+The implementation keeps the name and Boolean-algebra universes independent, adds no `[Small.{u} 𝔹]` assumption, and introduces no Zorn, `Shrink`, or representative-choice machinery. `Audit/M005Acceptance.lean` is compiled by pinned CI.
 
 Specification and completion record: [`docs/milestones/005-separated-universe.md`](docs/milestones/005-separated-universe.md)
 
@@ -186,7 +186,7 @@ checkSeparated x ∈ Separated.descent (checkSeparated y) ↔ x ∈ y.
 
 No stronger image characterization is asserted: mixtures may have top-valued membership in a checked name without being Lean-equal to one fixed checked member. A general ascent of arbitrary external families of separated elements remains deliberately deferred because constructing a raw internal name from quotient elements raises representative-selection and size questions that should be answered only when a Transfer-facing use fixes the required interface.
 
-`Audit/M006Acceptance.lean` covers the separated structure, reuse of M001 formula extensionality, exact raw/separated formula comparison, elementary descent, and checked-name compatibility in both pinned CI and the live Tau Ceti architecture audit.
+`Audit/M006Acceptance.lean` covers the separated structure, reuse of M001 formula extensionality, exact raw/separated formula comparison, elementary descent, and checked-name compatibility in pinned CI.
 
 Specification and completion record: [`docs/milestones/006-ascent-descent.md`](docs/milestones/006-ascent-descent.md)
 
@@ -235,7 +235,7 @@ Extensionality is isolated semantically in `BVSet.extensionality_le_bvEq` and st
 
 `SetTheory.separatedIsTrue_of_isTrue` transports raw sentence validity through M006, yielding the corresponding four separated validity theorems without duplicating the constructive proofs.
 
-M008 introduces no `[Small.{u} 𝔹]`, maximum-principle detour, `Shrink`, Zorn argument, general ascent, quotient representative selector, or equality between universes. `Audit/M008Acceptance.lean` checks the constructor equations, extensionality characterization, raw axiom validity, and separated validity in both pinned CI and the live Tau Ceti architecture audit.
+M008 introduces no `[Small.{u} 𝔹]`, maximum-principle detour, `Shrink`, Zorn argument, general ascent, quotient representative selector, or equality between universes. `Audit/M008Acceptance.lean` checks the constructor equations, extensionality characterization, raw axiom validity, and separated validity in pinned CI.
 
 Specification and completion record: [`docs/milestones/008-first-zf-fragment.md`](docs/milestones/008-first-zf-fragment.md)
 
@@ -259,7 +259,7 @@ The formula-specialized witness `SetTheory.separateFormula` uses the lawful-laye
 
 `ZF.formulaTruth_separationInstance_top` proves that every such instance has value `⊤` under every raw assignment. `ZF.separatedFormulaTruth_separationInstance_top` transports the same value to assignments obtained by quotienting raw parameters through M006; it does not select quotient representatives.
 
-M009 preserves independent name and Boolean-algebra universes and requires no `[Small.{u} 𝔹]`, maximum-principle witness extraction, `Shrink`, Zorn argument, general ascent, quotient representative selector, or second formula syntax. `Audit/M009Acceptance.lean` checks the direct constructor, exact semantic equations, formula specialization, semantic schema validity, genuine first-order schema packaging, and raw/separated top-valued results in both pinned CI and the live Tau Ceti architecture audit.
+M009 preserves independent name and Boolean-algebra universes and requires no `[Small.{u} 𝔹]`, maximum-principle witness extraction, `Shrink`, Zorn argument, general ascent, quotient representative selector, or second formula syntax. `Audit/M009Acceptance.lean` checks the direct constructor, exact semantic equations, formula specialization, semantic schema validity, genuine first-order schema packaging, and raw/separated top-valued results in pinned CI.
 
 Specification and completion record: [`docs/milestones/009-separation.md`](docs/milestones/009-separation.md)
 
@@ -373,7 +373,7 @@ Consequently the Boolean nonemptiness value of `x` is below its minimal-member v
 
 This route introduces no `[Small.{u} 𝔹]`, `Shrink`, rank object, least-rank selection, mixture, maximum-principle/Zorn dependency, ground-model reduction, quotient representative selector, universe equality, or `Nontrivial 𝔹` assumption. The design therefore confirms that the well-foundedness built into raw `BVSet` is visible semantically and is sufficient for Foundation.
 
-The complete executable experiment is `docs/probes/M013FoundationDesign.lean`; it passed pinned CI and the live Tau Ceti architecture audit. The design record is [`docs/milestones/013-foundation-design.md`](docs/milestones/013-foundation-design.md).
+The complete executable experiment is `docs/probes/M013FoundationDesign.lean`; it passed pinned CI and the then-active Tau Ceti architecture audit. The design record is [`docs/milestones/013-foundation-design.md`](docs/milestones/013-foundation-design.md).
 
 ### M014 — Boolean-valued Foundation — complete
 
@@ -570,7 +570,7 @@ quantifier is set-bounded.
 
 M022 introduces no new global `Small.{u} 𝔹` or `Nontrivial 𝔹` assumption and
 keeps name and coefficient universes independent. `Audit/M022Acceptance.lean`
-checks the complete public surface in pinned CI and the live Tau Ceti audit.
+checks the complete public surface in pinned CI.
 
 Completion record: [`docs/milestones/022-internal-arithmetic-dedekind-reals.md`](docs/milestones/022-internal-arithmetic-dedekind-reals.md)
 
@@ -613,7 +613,7 @@ internalRealEquivSpectralFamily : InternalReal 𝔹 ≃ SpectralFamily 𝔹.
 M023 adds no Hilbert-space structure, `[Small.{u} 𝔹]`, or `Nontrivial 𝔹`
 assumption. `Audit/M023Acceptance.lean` checks the spectral axioms, rational
 restriction/reconstruction, support expansion, both inverse laws, and the
-packaged equivalence in pinned CI and the live Tau Ceti architecture audit.
+packaged equivalence in pinned CI.
 
 Completion record: [`docs/milestones/023-spectral-families.md`](docs/milestones/023-spectral-families.md)
 
