@@ -78,6 +78,7 @@ import BooleanValuedAnalysis.Operator.SpectralIntervalNorm
 import BooleanValuedAnalysis.Operator.SpectralIntervalCompression
 import BooleanValuedAnalysis.Operator.SpectralPartitionError
 import BooleanValuedAnalysis.Operator.SpectralPartitionConvergence
+import BooleanValuedAnalysis.Operator.SpectralRadiusIndependence
 import BooleanValuedAnalysis.Operator.SpectralQuadraticForm
 import BooleanValuedAnalysis.Operator.SpectralCommutation
 import BooleanValuedAnalysis.Operator.SpectralPerturbation
@@ -178,4 +179,7 @@ The next M026d slice adds the canonical right-endpoint dyadic grid and its
 finite self-adjoint spectral step approximants.
 A further M026d slice proves exact level-to-level dyadic refinement for
 interval projections and common-weight spectral terms.
+Subsequent M026d slices construct the bounded self-adjoint norm limit,
+recover spectral jump eigenspaces, establish general tagged-partition
+convergence, and prove independence of the chosen valid support radius.
 -/
