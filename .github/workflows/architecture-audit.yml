@@ -15,6 +15,8 @@ concurrency:
 jobs:
   architecture-probes:
     runs-on: ubuntu-latest
+    env:
+      LEAN_NUM_THREADS: '2'
 
     steps:
       - uses: actions/checkout@v7
@@ -96,10 +98,42 @@ jobs:
         run: lake update
 
       - name: Fetch Mathlib cache
-        run: lake exe cache get
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          du -sh .lake/packages/mathlib/.lake/build || true
 
       - name: Build public library
-        run: lake build
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Keep resource snapshots in the live log even if the runner disappears.
+          (
+            while true; do
+              echo "::group::Runner resources $(date -u +%FT%TZ)"
+              free -h
+              swapon --show
+              df -h "$GITHUB_WORKSPACE" "$RUNNER_TEMP"
+              echo "::endgroup::"
+              sleep 60 >/dev/null 2>&1
+            done
+          ) &
+          monitor_pid=$!
+          trap 'kill "$monitor_pid" 2>/dev/null || true; wait "$monitor_pid" 2>/dev/null || true' EXIT
+
+          # Preserve the first occurrence of each module migration warning and
+          # all other output, including errors. pipefail preserves build failure.
+          lake build 2>&1 | awk '
+            /^warning: .*imports .*designed for use with the module system; consider adding .* to the start of this file$/ {
+              if (seen[$0]++) { omitted++; next }
+            }
+            { print; fflush() }
+            END {
+              if (omitted) printf "Repeated module-system warnings omitted: %d\n", omitted
+            }
+          '
 
       - name: Run project linters
         run: lake lint
