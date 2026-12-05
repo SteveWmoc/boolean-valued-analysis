@@ -1,9 +1,9 @@
 # Independent-universe mixing probe result
 
 > **Historical architecture result.** This document records the reasoning and experiment that
-> established mixing as a stress test for the independent-universe design. The live architecture
-> workflow now discovers Tau Ceti's Lean/Mathlib environment at run time, and the public library
-> has since adopted the universe policy tested here.
+> established mixing as a stress test for the independent-universe design. The former moving-environment
+> workflow has been retired, and the public library has since adopted the universe policy tested here.
+> Pinned CI retains the architectural probes.
 
 ## Result
 

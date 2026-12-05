@@ -218,7 +218,7 @@ For `x : BVSet.{u, v} 𝔹`, Boolean inclusion is defined semantically by the ex
 
 - M009 normalization shows that every potential subset `z` is forced, to at least its inclusion value in `x`, equal to a coefficient restriction of `x`; arbitrary raw names therefore do not need to be enumerated.
 - Under `[Small.{u} 𝔹]`, the code type `x.Index → Shrink.{u} 𝔹` lies in `Type u` while keeping the name-index and coefficient universes independent.
-- An executable M010 probe proves the complete candidate equation `mem z (powersetShape x) = subsetValue z x` in both the pinned environment and the live Tau Ceti environment.
+- An executable M010 probe proves the complete candidate equation `mem z (powersetShape x) = subsetValue z x` in the pinned environment and the historical Tau Ceti compatibility environment.
 - The direct proof imports the constructor/Separation path and `Mathlib.Logic.Small.Basic`; it does not require the M004 maximum-principle/Zorn path or a quotient representative selector.
 
 ### Consequences
@@ -254,7 +254,7 @@ for every raw candidate `y`.
 - On the complementary region, complete Boolean-algebra De Morgan laws expose a common member of `y` and `x`.
 - Unfolding membership in `y` expresses that overlap through literal immediate children, and atomic equality substitution transports each contribution to membership of the corresponding child in `x`.
 - The induction hypothesis therefore descends without selecting a least-rank member or assembling different witnesses by mixing.
-- The executable M013 probe and the public M014 implementation, including genuine closed Foundation syntax and exact semantic reduction, pass both pinned CI and the live Tau Ceti architecture audit.
+- The executable M013 probe and the public M014 implementation, including genuine closed Foundation syntax and exact semantic reduction, are checked by pinned CI and also passed the historical Tau Ceti architecture audit.
 
 ### Consequences
 
