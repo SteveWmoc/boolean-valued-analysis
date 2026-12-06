@@ -665,10 +665,14 @@ bound. The canonical right-endpoint dyadic grid and its finite self-adjoint
 spectral step approximants are now public, with exact endpoint calibration and
 pairwise separation/commutation of distinct cells. Exact level-to-level dyadic
 refinement is also public: every coarse interval and common-weight term splits
-into its two children at the next level. Quantitative level-difference control,
-convergence, and independence-of-approximation remain before the unbounded
-self-adjoint `LinearPMap` realization and transport of M024's operator-facing
-theorems.
+into its two children at the next level. The subsequent slices establish quantitative refinement control, the bounded
+self-adjoint norm limit, local interval estimates, exact jump eigenspaces,
+and convergence of general finite tagged partitions whose projections
+exhaust the identity and whose widths tend to zero. Radius independence
+now follows by applying the finite tagged error estimate to the dyadic grid
+of any other valid radius and using uniqueness of norm limits. Full spectral
+recovery remains open, followed by unbounded self-adjoint `LinearPMap`
+realization and transport of M024's operator-facing theorems.
 
 M027 takes the convergence and Bolzano–Weierstrass interpretations and can
 address the real-typed recovery boundary when required. M030 isolates the

@@ -731,3 +731,27 @@ convergence, tagged convergence, and limit identification. All statements
 retain the explicit radius witness. This establishes independence of the
 eligible finite partition sequence; independence of the radius and full
 spectral recovery remain subsequent M026d work.
+
+## Independence of the support radius
+
+`Operator/SpectralRadiusIndependence.lean` compares the bounded dyadic
+limit for a valid radius `R` with the canonical approximants for any other
+valid radius `S`. The latter grid is an eligible tagged partition: its
+cells are ordered and pairwise separated, its right endpoints are tags,
+and its projections sum to the identity. The general finite tagged error
+estimate therefore gives
+
+```text
+‖hR.dyadicLimit E - E.dyadicApproximant S n‖ ≤ 2*S / 2^n.
+```
+
+The vanishing mesh yields convergence to the first limit; uniqueness
+against the canonical convergence for `S` proves
+`BoundedBy.dyadicLimit_eq_of_bound`. Neither a comparison between the
+radii nor a chosen preferred radius is necessary. The statement also
+allows equal or degenerate valid radii.
+
+Four public-API acceptance probes cover the cross-radius norm estimate,
+cross-radius convergence, equality of limits, and enlargement of a bound.
+Full spectral recovery and unbounded self-adjoint realization remain
+subsequent M026 work.
