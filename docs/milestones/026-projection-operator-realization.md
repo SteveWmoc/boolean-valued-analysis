@@ -755,3 +755,21 @@ Four public-API acceptance probes cover the cross-radius norm estimate,
 cross-radius convergence, equality of limits, and enlargement of a bound.
 Full spectral recovery and unbounded self-adjoint realization remain
 subsequent M026 work.
+
+## Threshold positive and negative candidates
+
+`Operator/SpectralPositiveNegative.lean` uses the supplied threshold projection
+`P` and shifted bounded integral `S = T - rI` to define the candidates
+`A = S(1-P)` and `B = -SP`. Local quadratic bounds and commuting orthogonal
+compression give positivity of both candidates. Their products vanish in both
+orders, their difference is S, and their sum squares to S squared.
+
+The exact kernel statement is `A x = 0 ↔ x ∈ E.subspace r`. If A annihilates
+x, the orthogonal component `x - P x` satisfies the eigenvector equation at r.
+The existing eigenvector boundary theorem places it in the threshold subspace;
+its orthogonality then forces it to vanish. No spectral gap is assumed.
+
+Seven public acceptance examples check positivity, both zero products,
+decomposition, the square identity, vector kernel membership, and equality of
+the kernel submodule. Intrinsic identification of A as the operator positive
+part and uniqueness of the recovered spectral resolution are subsequent work.
