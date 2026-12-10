@@ -79,6 +79,7 @@ import BooleanValuedAnalysis.Operator.SpectralIntervalCompression
 import BooleanValuedAnalysis.Operator.SpectralPartitionError
 import BooleanValuedAnalysis.Operator.SpectralPartitionConvergence
 import BooleanValuedAnalysis.Operator.SpectralRadiusIndependence
+import BooleanValuedAnalysis.Operator.SpectralPositiveNegative
 import BooleanValuedAnalysis.Operator.SpectralQuadraticForm
 import BooleanValuedAnalysis.Operator.SpectralCommutation
 import BooleanValuedAnalysis.Operator.SpectralPerturbation
@@ -182,4 +183,6 @@ interval projections and common-weight spectral terms.
 Subsequent M026d slices construct the bounded self-adjoint norm limit,
 recover spectral jump eigenspaces, establish general tagged-partition
 convergence, and prove independence of the chosen valid support radius.
+The next slice splits the shifted integral into positive orthogonal
+candidates and recovers the threshold subspace as the positive candidate kernel.
 -/
