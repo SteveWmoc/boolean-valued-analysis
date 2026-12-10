@@ -59,7 +59,7 @@ private theorem shifted_selfAdjoint
   unfold BoundedBy.shiftedLimit
   exact (hR.dyadicLimit_isSelfAdjoint E).sub
     (IsSelfAdjoint.smul (by simp [isSelfAdjoint_iff])
-      (show IsSelfAdjoint (1 : H →L[ℂ] H) from star_one))
+      (show IsSelfAdjoint (1 : H →L[ℂ] H) from star_one (H →L[ℂ] H)))
 
 private theorem shifted_commute_projection
     (E : SpectralResolution H) {R : ℝ} (hR : E.BoundedBy R) (r : ℝ) :
@@ -124,7 +124,7 @@ theorem BoundedBy.positiveCandidate_isPositive
       _ = _ := by rw [hpp]; abel
   unfold BoundedBy.positiveCandidate
   apply positive_compression _ _ (shifted_selfAdjoint E hR r)
-    ((show IsSelfAdjoint (1 : H →L[ℂ] H) from star_one).sub hp) hqq
+    ((show IsSelfAdjoint (1 : H →L[ℂ] H) from star_one (H →L[ℂ] H)).sub hp) hqq
     ((Commute.one_right (hR.shiftedLimit E r)).sub_right
       (shifted_commute_projection E hR r))
   intro x
