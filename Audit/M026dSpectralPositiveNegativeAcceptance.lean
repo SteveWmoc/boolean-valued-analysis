@@ -40,4 +40,19 @@ example (r : ℝ) :
   ext x
   exact hR.positiveCandidate_apply_eq_zero_iff E
 
+example (r : ℝ) :
+    hR.positiveCandidate E r + hR.negativeCandidate E r =
+      CFC.abs (hR.shiftedLimit E r) :=
+  hR.candidates_add_eq_abs E r
+
+example (r : ℝ) :
+    (hR.shiftedLimit E r)⁺ = hR.positiveCandidate E r ∧
+      (hR.shiftedLimit E r)⁻ = hR.negativeCandidate E r :=
+  hR.shiftedLimit_parts E r
+
+example (r : ℝ) :
+    ((hR.dyadicLimit E - (r : ℂ) • (1 : H →L[ℂ] H))⁺).ker =
+      (E.subspace r).toSubmodule :=
+  hR.ker_posPart_shiftedLimit E r
+
 end BooleanValued.SpectralResolution

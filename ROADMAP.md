@@ -672,8 +672,8 @@ exhaust the identity and whose widths tend to zero. Radius independence
 now follows by applying the finite tagged error estimate to the dyadic grid
 of any other valid radius and using uniqueness of norm limits. The shifted integral
 splits into two orthogonal positive candidates; the above-threshold candidate's
-kernel is exactly the supplied spectral subspace. Intrinsic identification remains
-open, followed by unbounded self-adjoint `LinearPMap`
+kernel is exactly the supplied spectral subspace. Both candidates are now
+identified with the intrinsic CFC parts. Next comes unbounded self-adjoint `LinearPMap`
 realization and transport of M024's operator-facing theorems.
 
 M027 takes the convergence and Bolzano–Weierstrass interpretations and can
