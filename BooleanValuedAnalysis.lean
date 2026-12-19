@@ -183,6 +183,6 @@ interval projections and common-weight spectral terms.
 Subsequent M026d slices construct the bounded self-adjoint norm limit,
 recover spectral jump eigenspaces, establish general tagged-partition
 convergence, and prove independence of the chosen valid support radius.
-The next slice splits the shifted integral into positive orthogonal
-candidates and recovers the threshold subspace as the positive candidate kernel.
+The shifted integral splits into its intrinsic CFC parts. The kernel of
+the positive part recovers the supplied threshold subspace.
 -/
