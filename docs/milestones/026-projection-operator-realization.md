@@ -771,5 +771,13 @@ its orthogonality then forces it to vanish. No spectral gap is assumed.
 
 Seven public acceptance examples check positivity, both zero products,
 decomposition, the square identity, vector kernel membership, and equality of
-the kernel submodule. Intrinsic identification of A as the operator positive
-part and uniqueness of the recovered spectral resolution are subsequent work.
+the kernel submodule. Three more examples test intrinsic recovery.
+
+## Intrinsic bounded spectral recovery
+
+Positivity of A + B and the square identity give A + B = CFC.abs S by
+positive square-root uniqueness. CFC.posPart_negPart_unique identifies A
+and B as the positive and negative parts of S directly from positivity,
+orthogonality and the difference identity. Thus at every real r the kernel
+of (T - rI)⁺ is exactly the supplied subspace, including the eigenspace at r.
+The acceptance test states this equality using T directly.
