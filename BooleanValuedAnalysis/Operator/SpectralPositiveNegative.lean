@@ -6,6 +6,8 @@ Authors: Steven Sabean
 
 import BooleanValuedAnalysis.Operator.SpectralEigenvector
 import BooleanValuedAnalysis.Operator.SpectralRadiusIndependence
+import Mathlib.Analysis.InnerProductSpace.StarOrder
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs
 import Mathlib.Tactic.NoncommRing
 
 /-!
@@ -13,8 +15,8 @@ import Mathlib.Tactic.NoncommRing
 
 The supplied resolution splits the shifted bounded integral into positive,
 orthogonal pieces. The kernel of the positive candidate recovers the
-threshold subspace. Intrinsic identification via the positive square root
-is a separate step.
+threshold subspace. The continuous functional calculus identifies both
+pieces intrinsically, so the integral determines the threshold subspace.
 -/
 
 noncomputable section
@@ -218,5 +220,33 @@ theorem BoundedBy.positiveCandidate_apply_eq_zero_iff
     have hp : E.projection r x = x := Submodule.starProjection_eq_self_iff.mpr hx
     change hR.shiftedLimit E r (x - E.projection r x) = 0
     rw [hp, sub_self, map_zero]
+
+/-- The positive square root of the shifted square is the sum of the pieces. -/
+theorem BoundedBy.candidates_add_eq_abs
+    (E : SpectralResolution H) {R : ℝ} (hR : E.BoundedBy R) (r : ℝ) :
+    hR.positiveCandidate E r + hR.negativeCandidate E r =
+      CFC.abs (hR.shiftedLimit E r) := by
+  have h := (hR.positiveCandidate_isPositive E r).add (hR.negativeCandidate_isPositive E r)
+  rw [CFC.abs, (shifted_selfAdjoint E hR r).star_eq, ← sq,
+    ← hR.candidates_add_sq E r]
+  exact (CFC.sqrt_sq _ (ContinuousLinearMap.nonneg_iff_isPositive.mpr h)).symm
+
+/-- Orthogonality and positivity characterize the intrinsic CFC parts. -/
+theorem BoundedBy.shiftedLimit_parts
+    (E : SpectralResolution H) {R : ℝ} (hR : E.BoundedBy R) (r : ℝ) :
+    (hR.shiftedLimit E r)⁺ = hR.positiveCandidate E r ∧
+      (hR.shiftedLimit E r)⁻ = hR.negativeCandidate E r :=
+  CFC.posPart_negPart_unique (hR.candidates_sub E r).symm
+    (hR.candidates_mul_eq_zero E r).1
+    (ContinuousLinearMap.nonneg_iff_isPositive.mpr (hR.positiveCandidate_isPositive E r))
+    (ContinuousLinearMap.nonneg_iff_isPositive.mpr (hR.negativeCandidate_isPositive E r))
+
+/-- Recover the closed threshold subspace from the bounded integral alone. -/
+theorem BoundedBy.ker_posPart_shiftedLimit
+    (E : SpectralResolution H) {R : ℝ} (hR : E.BoundedBy R) (r : ℝ) :
+    ((hR.shiftedLimit E r)⁺).ker = (E.subspace r).toSubmodule := by
+  rw [(hR.shiftedLimit_parts E r).1]
+  ext x
+  exact hR.positiveCandidate_apply_eq_zero_iff E
 
 end BooleanValued.SpectralResolution
