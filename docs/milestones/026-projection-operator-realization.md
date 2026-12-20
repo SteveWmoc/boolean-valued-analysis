@@ -781,3 +781,14 @@ and B as the positive and negative parts of S directly from positivity,
 orthogonality and the difference identity. Thus at every real r the kernel
 of (T - rI)⁺ is exactly the supplied subspace, including the eigenspace at r.
 The acceptance test states this equality using T directly.
+
+## Uniqueness of bounded resolutions
+
+`SpectralResolution.BoundedBy.dyadicLimit_eq_iff` compares resolutions
+with independent support radii. Equal operators give equal kernels at
+each real threshold, hence equal closed subspaces and equal resolutions.
+Radius independence gives the converse.
+
+`SpectralFamily.realize_dyadicLimit_eq_iff` reflects this equality through
+a single faithful projection representation. It makes no comparison
+between different representations and assumes both realizations are bounded.

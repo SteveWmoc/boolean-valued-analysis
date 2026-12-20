@@ -55,4 +55,22 @@ example (r : ℝ) :
       (E.subspace r).toSubmodule :=
   hR.ker_posPart_shiftedLimit E r
 
+example (F : SpectralResolution H) {S : ℝ} (hS : F.BoundedBy S) :
+    hR.dyadicLimit E = hS.dyadicLimit F ↔ E = F :=
+  BoundedBy.dyadicLimit_eq_iff E F hR hS
+
+example (F : SpectralResolution H) {S : ℝ} (hS : F.BoundedBy S)
+    (h : hR.dyadicLimit E = hS.dyadicLimit F) (r : ℝ) :
+    E.projection r = F.projection r :=
+  congrArg (fun G : SpectralResolution H => G.projection r)
+    ((BoundedBy.dyadicLimit_eq_iff E F hR hS).mp h)
+
+universe v
+
+example {𝔹 : Type v} [CompleteBooleanAlgebra 𝔹] (A B : SpectralFamily 𝔹)
+    (ρ : ProjectionRepresentation 𝔹 H) {s t : ℝ}
+    (ha : (A.realize ρ).BoundedBy s) (hb : (B.realize ρ).BoundedBy t) :
+    ha.dyadicLimit (A.realize ρ) = hb.dyadicLimit (B.realize ρ) ↔ A = B :=
+  SpectralFamily.realize_dyadicLimit_eq_iff A B ρ ha hb
+
 end BooleanValued.SpectralResolution
